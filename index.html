@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anime 7X</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090910;color:white;font-family:Arial,sans-serif}
+header{padding:20px 6%;background:#151522;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+nav a{color:white;text-decoration:none;margin-left:12px}
+.hero{padding:75px 7%;background:linear-gradient(120deg,#24133d,#10101b)}
+.hero h1{font-size:45px;margin:20px 0}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#ccc;line-height:1.7}
+.search{display:flex;margin-top:25px;max-width:450px}
+.search input{padding:14px;flex:1;min-width:0;border:0;border-radius:7px 0 0 7px}
+.search button{padding:14px;background:#8b5cf6;color:white;border:0;border-radius:0 7px 7px 0}
+main{padding:35px 6%}
+h2{margin-bottom:20px}
+.filters{display:flex;gap:10px;overflow-x:auto;margin-bottom:20px}
+.filters button{padding:10px 16px;border-radius:20px;background:#202030;color:white;border:1px solid #444}
+.filters button.active{background:#8b5cf6}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.card{background:#191925;border-radius:10px;overflow:hidden}
+.poster{height:170px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:bold;background:linear-gradient(135deg,#6236a0,#171725)}
+.card:nth-child(2n) .poster{background:linear-gradient(135deg,#12536b,#171725)}
+.info{padding:13px}
+.info p{color:#aaa;font-size:13px;margin-top:8px}
+.tag{color:#bda5ff;font-size:12px;display:block;margin-top:10px}
+.empty{display:none;color:#aaa;margin-top:20px}
+footer{text-align:center;padding:30px;color:#aaa}
+@media(min-width:650px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">ANIME 7X</div>
+<nav>
+<a href="#">Home</a>
+<a href="#discover">Discover</a>
+</nav>
+</header>
+
+<section class="hero">
+<p>WELCOME TO ANIME 7X</p>
+<h1>Discover Your<br><span>Next Adventure.</span></h1>
+<p>Explore anime, find new stories and discover your next favourite series.</p>
+<div class="search">
+<input id="search" placeholder="Search anime...">
+<button onclick="searchAnime()">Search</button>
+</div>
+</section>
+
+<main id="discover">
+<h2>Discover Anime</h2>
+
+<div class="filters">
+<button class="active" onclick="filterAnime('All',this)">All</button>
+<button onclick="filterAnime('Action',this)">Action</button>
+<button onclick="filterAnime('Adventure',this)">Adventure</button>
+<button onclick="filterAnime('Fantasy',this)">Fantasy</button>
+<button onclick="filterAnime('Drama',this)">Drama</button>
+</div>
+
+<div class="grid" id="animeGrid">
+
+<div class="card" data-name="one piece" data-genre="Adventure">
+<div class="poster">01</div>
+<div class="info"><h3>One Piece</h3><p>Adventure · Fantasy</p><span class="tag">Anime guide</span></div>
+</div>
+
+<div class="card" data-name="naruto" data-genre="Action">
+<div class="poster">02</div>
+<div class="info"><h3>Naruto</h3><p>Action · Adventure</p><span class="tag">Anime guide</span></div>
+</div>
+
+<div class="card" data-name="attack on titan" data-genre="Action">
+<div class="poster">03</div>
+<div class="info"><h3>Attack on Titan</h3><p>Action · Drama</p><span class="tag">Anime guide</span></div>
+</div>
+
+<div class="card" data-name="demon slayer" data-genre="Fantasy">
+<div class="poster">04</div>
+<div class="info"><h3>Demon Slayer</h3><p>Fantasy · Action</p><span class="tag">Anime guide</span></div>
+</div>
+
+<div class="card" data-name="death note" data-genre="Drama">
+<div class="poster">05</div>
+<div class="info"><h3>Death Note</h3><p>Drama · Mystery</p><span class="tag">Anime guide</span></div>
+</div>
+
+<div class="card" data-name="jujutsu kaisen" data-genre="Action">
+<div class="poster">06</div>
+<div class="info"><h3>Jujutsu Kaisen</h3><p>Action · Fantasy</p><span class="tag">Anime guide</span></div>
+</div>
+
+</div>
+<p class="empty" id="empty">No anime found.</p>
+</main>
+
+<footer>
+<div class="logo">ANIME 7X</div>
+<p>Discover anime. Find your next adventure.</p>
+<p>© 2026 Anime 7X</p>
+</footer>
+
+<script>
+function searchAnime(){
+let q=document.getElementById('search').value.toLowerCase();
+let count=0;
+document.querySelectorAll('.card').forEach(card=>{
+let show=card.dataset.name.includes(q);
+card.style.display=show?'':'none';
+if(show)count++;
+});
+document.getElementById('empty').style.display=count?'none':'block';
+}
+
+function filterAnime(genre,button){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+let count=0;
+document.querySelectorAll('.card').forEach(card=>{
+let show=genre==='All'||card.dataset.genre===genre||card.querySelector('p').textContent.includes(genre);
+card.style.display=show?'':'none';
+if(show)count++;
+});
+document.getElementById('empty').style.display=count?'none':'block';
+}
+</script>
+</body>
+</html>
